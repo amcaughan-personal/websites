@@ -1,0 +1,32 @@
+---
+import { formatDate, titleOf, urlOf, type Post } from '../posts';
+import { sections } from '../sections';
+import Rating from './Rating.astro';
+
+interface Props {
+  posts: Post[];
+  showSection?: boolean;
+}
+
+const { posts, showSection = false } = Astro.props;
+---
+
+{posts.length === 0 && <p class="empty">Nothing here yet.</p>}
+<ol class="posts">
+  {
+    posts.map((post) => (
+      <li>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        <div>
+          <a class="title" href={urlOf(post)}>
+            {titleOf(post)}
+          </a>
+          {post.data.creator && <span class="creator">{post.data.creator}</span>}
+          {post.data.rating !== undefined && <Rating value={post.data.rating} />}
+          {post.data.summary && <p>{post.data.summary}</p>}
+          {showSection && <p class="section">{sections[post.data.section].title}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ol>

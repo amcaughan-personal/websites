@@ -1,0 +1,19 @@
+---
+import PostList from '../../components/PostList.astro';
+import Page from '../../layouts/Page.astro';
+import { getPosts } from '../../posts';
+import { sectionIds, sections } from '../../sections';
+
+export function getStaticPaths() {
+  return sectionIds.map((section) => ({ params: { section } }));
+}
+
+const { section } = Astro.params;
+const { title, description } = sections[section];
+---
+
+<Page title={title} description={description} section={section}>
+  <h1>{title}</h1>
+  <p class="lede">{description}</p>
+  <PostList posts={await getPosts(section)} />
+</Page>

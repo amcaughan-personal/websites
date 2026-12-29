@@ -35,6 +35,7 @@ htmlcov/
 node_modules/
 .npm/
 .next/
+.astro/
 *.tsbuildinfo
 coverage/
 

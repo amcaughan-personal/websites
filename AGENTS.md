@@ -15,3 +15,6 @@ Read `README.md` first: it says what this project is and how to run it. Update i
 - `router.js` is a Terraform template and runs in CloudFront's own JavaScript runtime: no imports,
   and `${...}` is Terraform's.
 - The bucket's name and the `Repo` tag are what the deploy role in personal-infra is limited to.
+- Check a site with `npm run build` in its folder: it type-checks, and rejects posts with bad fields.
+- `overrides` in `sites/www/package.json` replaces vulnerable build-time packages; drop it once
+  svgo's own versions are fixed.
