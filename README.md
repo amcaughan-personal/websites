@@ -18,19 +18,8 @@ traffic. S3 charges for uploads and for reads CloudFront hasn't cached, usually 
 
 ## Writing a post
 
-Open `/admin/` on the site and sign in with a GitHub token. Make a
-[fine-grained one](https://github.com/settings/personal-access-tokens/new) that can reach only this
-repo, with read and write access to Contents and Pull requests, and an expiry date. The browser
-remembers it, so only sign in on your own devices.
-
-Saving a post opens a pull request, which is the draft. Publishing merges it, and the post is live a
-few minutes later. Drafts and their pictures are visible to anyone on GitHub.
-
-The editor converts pictures before uploading them, which removes the details phones hide in photos,
-such as where they were taken. The build fails if a picture still has any.
-
-Without the editor, a post is a folder in `sites/www/src/content/posts/` with an `index.md` and its
-pictures. The folder's name becomes the address.
+A post is a folder in `sites/www/src/content/posts/` with an `index.md` and its pictures. The
+folder's name becomes the address.
 
 ```markdown
 ---
@@ -46,6 +35,11 @@ cover: in-rainbows.webp
 
 The post itself.
 ```
+
+Merging it to `main` publishes it a few minutes later.
+
+Phones hide details in photos, such as where they were taken. The build fails if a picture still has
+any, but by then it's on GitHub, so remove them first.
 
 To add a section, add it to `sites/www/src/sections.ts`; its page follows.
 

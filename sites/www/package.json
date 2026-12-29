@@ -4,16 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && vite build --config editor/vite.config.ts",
+    "build": "astro check && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/rss": "^4.0.20",
-    "@sveltia/cms": "^5.16.0",
     "astro": "^7.5.3",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.5"
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "svgo": {
