@@ -250,18 +250,18 @@ resource "aws_pricingplanmanager_subscription" "free" {
 }
 
 # --------------------------------------------------------------------------------------
-# What the publish workflow needs. personal-infra's GitHub stack turns these into variables of
-# the repo's production environment.
+# What the publish workflow needs. personal-infra's GitHub stack turns these into variables: of
+# the production environment, or of the whole repo, since building the sites needs the URL too.
 # --------------------------------------------------------------------------------------
 
 resource "aws_ssm_parameter" "github" {
   #checkov:skip=CKV2_AWS_34:Neither value is a secret
   for_each = {
-    DISTRIBUTION_ID = aws_cloudfront_distribution.this.id
-    SITE_URL        = "https://${aws_cloudfront_distribution.this.domain_name}"
+    "production/DISTRIBUTION_ID" = aws_cloudfront_distribution.this.id
+    "SITE_URL"                   = "https://${aws_cloudfront_distribution.this.domain_name}"
   }
 
-  name  = "/github/websites/production/${each.key}"
+  name  = "/github/websites/${each.key}"
   type  = "String"
   value = each.value
 }
