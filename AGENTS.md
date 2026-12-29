@@ -11,8 +11,7 @@ Read `README.md` first: it says what this project is and how to run it. Update i
 
 ## This project
 
-<!-- Only what an agent can't work out from the code. Delete what doesn't apply. -->
-
-- Test with:
-- Don't touch:
-- Surprising things:
+- Test the router with `node --test infra/terragrunt/modules/static-hosting/router.test.mjs`.
+- `router.js` is a Terraform template and runs in CloudFront's own JavaScript runtime: no imports,
+  and `${...}` is Terraform's.
+- The bucket's name and the `Repo` tag are what the deploy role in personal-infra is limited to.

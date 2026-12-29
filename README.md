@@ -1,32 +1,34 @@
-# repo-name
+# websites
 
-One or two sentences: what this is, and why it exists.
+My websites, hosted on AWS for close to nothing: static files in a private S3 bucket, behind one
+CloudFront distribution on its Free flat-rate plan.
 
-## Usage
+## How it works
 
-The shortest path from a fresh clone to seeing it work: what to install, what to run, what
-you should see.
+```mermaid
+flowchart LR
+  visitor([Visitor]) --> waf[WAF<br/>rate limit, bad IPs] --> router[Router<br/>host name → folder] --> cf[CloudFront cache] --> s3[(Private S3 bucket<br/>a folder per site)]
+```
 
-## Development
+Each folder in `sites/` is a site. `sites/www` is the main one, and any other folder, say
+`sites/game`, is served at that subdomain. A new site needs no new infrastructure.
 
-How to test a change, and anything surprising about how it's put together.
+**What it can cost:** CloudFront and WAF have no overage charges on the Free plan, whatever the
+traffic. S3 charges for uploads and for reads CloudFront hasn't cached, usually pennies a month.
 
-## Development environment
+## Infrastructure
 
-Open the repo in its dev container (VS Code: *Reopen in Container*). It's the org's base
-image (Ubuntu, AWS CLI, [mise](https://mise.jdx.dev)) plus the tools listed in
-`.tool-versions`; add tools there as the repo needs them. Python projects also set
-`.python-version`.
+`infra/terragrunt/` has one stack, `live/prod/static-hosting`. Pull requests that touch it get the
+plan as a comment, and a daily check reports AWS not matching `main`. It's applied by hand, after
+merging, in the dev container (VS Code: *Reopen in Container*):
 
-The container has no AWS access by default. If the project needs it, uncomment the `mounts`
-line in `.devcontainer/devcontainer.json`.
+```bash
+cd infra/terragrunt/live/prod/static-hosting
+terragrunt plan -out=/tmp/plan && terragrunt apply /tmp/plan
+```
 
-## Checks
-
-Every pull request runs the org's shared security scan: leaked secrets (gitleaks),
-vulnerable dependencies (Trivy), workflow problems (actionlint) and infrastructure
-misconfigurations such as in the dev container's Dockerfile (Checkov).
-
-`pre-commit install` adds the same secret check to every local commit.
+It publishes `DISTRIBUTION_ID` and `SITE_URL` for the workflows; they reach GitHub the next time
+[personal-infra](https://github.com/amcaughan-personal/personal-infra)'s GitHub stack is applied.
+That repo also has this one's CI roles and settings.
 
 AI agents get their instructions from [AGENTS.md](AGENTS.md).
