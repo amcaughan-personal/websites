@@ -1,0 +1,49 @@
+---
+import '../styles/site.css';
+import { sectionIds, sections, type Section } from '../sections';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: Section;
+}
+
+const { title = 'Everything', description = 'Reviews, small projects and passing thoughts.', section } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Everything" href="/rss.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <nav class="wrap" aria-label="Sections">
+      <a href="/" aria-current={isHome ? 'page' : undefined}>Everything</a>
+      {
+        sectionIds.map((id) => (
+          <a href={`/${id}/`} aria-current={id === section ? 'page' : undefined}>
+            {sections[id].title}
+          </a>
+        ))
+      }
+    </nav>
+    <main class="wrap" id="content">
+      <slot />
+    </main>
+    <footer class="wrap"><a href="/rss.xml">RSS feed</a></footer>
+  </body>
+</html>

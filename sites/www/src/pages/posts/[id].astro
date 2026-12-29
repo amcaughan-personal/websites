@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Rating from '../../components/Rating.astro';
+import Page from '../../layouts/Page.astro';
+import { formatDate, getPosts, titleOf, type Post } from '../../posts';
+import { sections } from '../../sections';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { section, date, title, summary, creator, year, rating, cover } = post.data;
+const { Content } = await render(post);
+const byline = [creator, year].filter(Boolean).join(', ');
+---
+
+<Page title={titleOf(post)} description={summary} section={section}>
+  <article>
+    <p class="meta">
+      <a href={`/${section}/`}>{sections[section].title}</a>
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    </p>
+    {title && <h1>{title}</h1>}
+    {
+      (byline || rating !== undefined) && (
+        <p class="byline">
+          {byline} {rating !== undefined && <Rating value={rating} />}
+        </p>
+      )
+    }
+    {cover && <Image class="cover" src={cover} alt={`Cover of ${titleOf(post)}`} width={480} />}
+    <div class="prose"><Content /></div>
+  </article>
+</Page>

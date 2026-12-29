@@ -1,0 +1,9 @@
+---
+interface Props {
+  value: number;
+}
+
+const { value } = Astro.props;
+---
+
+<span class="rating">{value}<span class="of">/5</span></span>

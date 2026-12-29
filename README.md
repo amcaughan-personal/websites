@@ -16,6 +16,39 @@ Each folder in `sites/` is a site. `sites/www` is the main one, and any other fo
 **What it can cost:** CloudFront and WAF have no overage charges on the Free plan, whatever the
 traffic. S3 charges for uploads and for reads CloudFront hasn't cached, usually pennies a month.
 
+## Writing a post
+
+Add a Markdown file to `sites/www/src/content/posts/`; its name becomes the address. Merging it to
+`main` publishes it a few minutes later.
+
+```markdown
+---
+title: In Rainbows # optional: a quick thought can go without
+date: 2026-12-29
+section: albums # one of those in src/sections.ts
+summary: One line for the lists. # optional
+creator: Radiohead # these four are for reviews, all optional
+year: 2007
+rating: 4.5
+cover: ./in-rainbows.jpg
+---
+
+The post itself.
+```
+
+To add a section, add it to `sites/www/src/sections.ts`; its page follows.
+
+## Running it
+
+With Node at the version in `.tool-versions`:
+
+```bash
+cd sites/www && npm ci && npm run dev   # http://localhost:4321
+```
+
+`scripts/build-sites.sh` builds every site as CI does. A folder in `sites/` without a
+`package.json` is published as it is, so a plain HTML game needs no build.
+
 ## Infrastructure
 
 `infra/terragrunt/` has one stack, `live/prod/static-hosting`. Pull requests that touch it get the
