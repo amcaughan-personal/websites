@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { sectionIds } from './sections';
 
-// Every post, whatever its section, is one Markdown file here. The file name is its address.
+// Every post, whatever its section, is a folder here with an index.md. The folder name is its address.
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: ({ image }) =>

@@ -18,3 +18,6 @@ Read `README.md` first: it says what this project is and how to run it. Update i
 - Check a site with `npm run build` in its folder: it type-checks, and rejects posts with bad fields.
 - `overrides` in `sites/www/package.json` replaces vulnerable build-time packages; drop it once
   svgo's own versions are fixed.
+- The editor keeps a GitHub token in the browser, which any script on the same address could read.
+  Never put other people's scripts, games or apps in `sites/www`; give them their own site folder.
+- The fields in `sites/www/editor/main.ts` must match those in `src/content.config.ts`.
