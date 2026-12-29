@@ -7,8 +7,8 @@ import { sections } from '../sections';
 export async function GET({ site }: APIContext) {
   const posts = await getPosts();
   return rss({
-    title: 'Data Doodles',
-    description: 'Everything new, in order.',
+    title: 'Everything',
+    description: 'Reviews, small projects and passing thoughts.',
     site: site!,
     items: posts.map((post) => ({
       title: titleOf(post),

@@ -8,8 +8,7 @@ interface Props {
   section?: Section;
 }
 
-const { title, description = 'Reviews, small projects and passing thoughts.', section } = Astro.props;
-const fullTitle = title ? `${title} · Data Doodles` : 'Data Doodles';
+const { title = 'Everything', description = 'Reviews, small projects and passing thoughts.', section } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 ---
 
@@ -22,25 +21,16 @@ const isHome = Astro.url.pathname === '/';
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>{fullTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title ?? 'Data Doodles'} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title="Data Doodles" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Everything" href="/rss.xml" />
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header class="masthead">
-      <div class="wrap">
-        <a class="name" href="/" aria-current={isHome ? 'page' : undefined}>Data Doodles</a>
-        <svg class="doodle" viewBox="0 0 320 64" aria-hidden="true">
-          <path d="M4 52 C18 50 24 38 36 40 S54 55 66 46 S84 18 98 22 S116 47 130 44 S150 28 160 31 S176 41 188 33 C198 26 200 9 212 8 C224 7 219 27 209 24 C200 20 214 8 230 17 S252 38 268 27 S296 12 314 9"></path>
-          <path d="M303 5 L315 9 L307 19"></path>
-        </svg>
-      </div>
-    </header>
     <nav class="wrap" aria-label="Sections">
       <a href="/" aria-current={isHome ? 'page' : undefined}>Everything</a>
       {

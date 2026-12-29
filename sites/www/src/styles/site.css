@@ -1,10 +1,11 @@
-/* Ink on graph paper: one pen colour, a ruled masthead, and plain type everywhere else. */
+/* One ink colour, a soft band of it across the top, and plain type everywhere else. */
 :root {
   color-scheme: light dark;
   --paper: light-dark(#fbfcfe, #11141d);
   --text: light-dark(#1b2030, #e3e7f1);
   --quiet: light-dark(#5a6379, #9aa4bb);
   --ink: light-dark(#2438b8, #9fb0ff);
+  --band: light-dark(#dde5fb, #1c2440);
   --rule: light-dark(#dbe3f1, #252c3d);
   --body: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -15,6 +16,7 @@
 
 body {
   margin: 0;
+  border-top: 3rem solid var(--band);
   background: var(--paper);
   color: var(--text);
   font: 1.0625rem/1.65 var(--body);
@@ -51,43 +53,6 @@ a:hover {
   left: 1rem;
   top: 1rem;
   background: var(--paper);
-}
-
-/* Masthead */
-.masthead {
-  background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size: 1rem 1rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.masthead .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: 1.75rem;
-}
-
-.name {
-  color: var(--text);
-  font-size: 1.625rem;
-  font-weight: 750;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.doodle {
-  flex: 0 1 16rem;
-  min-width: 0;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 nav {
@@ -264,9 +229,5 @@ footer {
 @media (max-width: 34rem) {
   .posts li {
     grid-template-columns: 1fr;
-  }
-
-  .doodle {
-    flex-basis: 8rem;
   }
 }
