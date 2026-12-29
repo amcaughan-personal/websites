@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+node scripts/check-photos.mjs
+
 rm -rf out
 for dir in sites/*/; do
   site="$(basename "$dir")"

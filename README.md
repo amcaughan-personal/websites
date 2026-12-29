@@ -18,8 +18,8 @@ traffic. S3 charges for uploads and for reads CloudFront hasn't cached, usually 
 
 ## Writing a post
 
-Add a Markdown file to `sites/www/src/content/posts/`; its name becomes the address. Merging it to
-`main` publishes it a few minutes later.
+A post is a folder in `sites/www/src/content/posts/` with an `index.md` and its pictures. The
+folder's name becomes the address.
 
 ```markdown
 ---
@@ -30,11 +30,16 @@ summary: One line for the lists. # optional
 creator: Radiohead # these four are for reviews, all optional
 year: 2007
 rating: 4.5
-cover: ./in-rainbows.jpg
+cover: in-rainbows.webp
 ---
 
 The post itself.
 ```
+
+Merging it to `main` publishes it a few minutes later.
+
+Phones hide details in photos, such as where they were taken. The build fails if a picture still has
+any, but by then it's on GitHub, so remove them first.
 
 To add a section, add it to `sites/www/src/sections.ts`; its page follows.
 
