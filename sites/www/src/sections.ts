@@ -1,4 +1,4 @@
-// The site's sections. Add one here and its page, its feed and its link on every page follow.
+// The site's sections. Add one here and its page and its link on every page follow.
 export const sections = {
   albums: { title: 'Album reviews', description: 'Records I listened to, and what I made of them.' },
   movies: { title: 'Movie reviews', description: 'Films I watched, good and bad.' },

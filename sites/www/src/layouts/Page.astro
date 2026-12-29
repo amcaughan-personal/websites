@@ -54,10 +54,6 @@ const isHome = Astro.url.pathname === '/';
     <main class="wrap" id="content">
       <slot />
     </main>
-    <footer class="wrap">
-      <a href={section ? `/${section}/rss.xml` : '/rss.xml'}>
-        {section ? `RSS feed for ${sections[section].title.toLowerCase()}` : 'RSS feed'}
-      </a>
-    </footer>
+    <footer class="wrap"><a href="/rss.xml">RSS feed</a></footer>
   </body>
 </html>

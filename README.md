@@ -36,7 +36,7 @@ cover: ./in-rainbows.jpg
 The post itself.
 ```
 
-To add a section, add it to `sites/www/src/sections.ts`; its page and RSS feed follow.
+To add a section, add it to `sites/www/src/sections.ts`; its page follows.
 
 ## Running it
 
