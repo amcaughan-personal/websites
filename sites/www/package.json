@@ -11,7 +11,7 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.3",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "svgo": {
